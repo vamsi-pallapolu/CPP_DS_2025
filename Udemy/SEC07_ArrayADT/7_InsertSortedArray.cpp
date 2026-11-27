@@ -6,25 +6,30 @@ struct Array
     int length;
 };
 
-
-void swap(int *a, int *b){
+void swap(int *a, int *b)
+{
     int t;
     t = *a;
     *a = *b;
     *b = t;
 }
 
-void rearrange(Array &array){
-    int i =0;
-    int j = array.length-1;
+void rearrange(Array &array)
+{
+    int i = 0;
+    int j = array.length - 1;
 
-    while(i<j){
-        while(array.A[i]<0)
-        i++;
-        while(array.A[j]>0)
-        j--;
-        if(i<j)
-            swap(&array.A[i], &array.A[j]);
+    // 3. Repeat untill all elements covered
+    while (i < j)
+    {
+        // 1. increment i if element is already less than 0
+        while (array.A[i] < 0)
+            i++;
+        // 2. decrement j if element is already greater than 0
+        while (array.A[j] > 0)
+            j--;
+        if (i < j)
+            swap(&array.A[i], &array.A[j]); // swap the elements
     }
 }
 
@@ -94,7 +99,7 @@ int main()
     // else
     //     std::cout << "Array is not sorted" << std::endl;
 
-    Array array3 ={{1, -4, 2, 3, -10},5,5};
+    Array array3 = {{1, -4, 2, 3, -10}, 5, 5};
     rearrange(array3);
     printArray(array3);
 
