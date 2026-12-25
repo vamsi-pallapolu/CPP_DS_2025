@@ -12,7 +12,7 @@ sizeof of a pointer is independent to its data type. In modern compilers it take
 
 ## References
 
-- References must be initialized while declartion only
+- References must be `initialized` while declartion only
 - It is an alias (another name given to a variable)
 - Useful in parameter passing
 - References does not consume memory
